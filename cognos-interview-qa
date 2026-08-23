@@ -1,0 +1,665 @@
+# Cognos Interview Questions & Answers — Experienced
+
+## 1. Tell me about your Cognos experience.
+
+> I have strong experience with IBM Cognos 12.1.
+>
+> At ABC Company, I used Cognos to create recurring and ad hoc reports for Consumer Lending and Collections.
+>
+> I worked on delinquency and aging reports, collections recovery reports, portfolio reports, KPI reports, SLA reports, productivity reports, and exception reports.
+>
+> I worked with requirements, report development, SQL validation, testing, UAT, scheduling, and report distribution.
+
+**Remember:**
+
+**Reports → SQL → Validation → UAT → Scheduling**
+
+---
+
+# 2. What is IBM Cognos?
+
+> IBM Cognos is a business intelligence and reporting tool.
+>
+> It is used to create reports, dashboards, and business analytics.
+>
+> In my work, I mainly used Cognos for enterprise reporting, recurring reports, ad hoc reports, data analysis, and scheduled report distribution.
+
+---
+
+# 3. What is Cognos Report Studio?
+
+> Cognos Report Studio is used to create professional business reports.
+>
+> I can use it to create queries, select fields, add filters and prompts, create calculations, build tables and charts, and format reports.
+>
+> I can also schedule and distribute reports to business users.
+
+---
+
+# 4. What types of Cognos reports have you created?
+
+> I worked on different types of reports.
+>
+> I created delinquency and aging reports showing 30, 60, and 90-plus day accounts.
+>
+> I created collections recovery reports showing recovery, promised payments, and productivity.
+>
+> I created portfolio reports showing active, paid-off, and charged-off loans.
+>
+> I also created KPI, SLA, productivity, exception, and compliance reports.
+
+---
+
+# 5. Tell me about your delinquency report.
+
+> I created a delinquency and aging report for Consumer Lending.
+>
+> The report showed past-due loans and grouped them into 30, 60, and 90-plus day buckets.
+>
+> I used SQL to validate the account counts and balances.
+>
+> Then I created the report in Cognos with filters and calculations.
+>
+> I compared the Cognos results with SQL and source data.
+>
+> After validation, I supported UAT and made changes based on business feedback.
+
+---
+
+# 6. What is a Cognos package?
+
+> A Cognos package is a business-friendly view of the data.
+>
+> It contains the fields, relationships, and business information needed for reporting.
+>
+> In Report Studio, I select the appropriate package and use its data items to create the report.
+
+---
+
+# 7. What is a data item?
+
+> A data item is a field or calculation that we use in a Cognos report.
+>
+> For example, Customer ID, Loan Number, Balance, Payment Amount, or Delinquency Days can be data items.
+
+---
+
+# 8. What is a query subject?
+
+> A query subject is a collection of related fields that Cognos uses to retrieve data.
+>
+> It can represent a database table or a logical business view of data.
+
+---
+
+# 9. What is a query item?
+
+> A query item is an individual field inside a query subject.
+>
+> For example, Customer ID, Account Number, Balance, or Payment Date can be query items.
+
+---
+
+# 10. What is the difference between a query subject and query item?
+
+> A query subject is like a group or collection of related fields.
+>
+> A query item is one individual field inside that group.
+>
+> For example, Customer Information can be a query subject, and Customer ID can be a query item.
+
+---
+
+# 11. What is a filter in Cognos?
+
+> A filter is used to limit the data shown in a report.
+>
+> For example, I can create a filter to show only active loans or only accounts with more than 60 days past due.
+
+Example:
+
+> **Status = Active**
+
+or
+
+> **Days Past Due > 60**
+
+---
+
+# 12. What is a prompt?
+
+> A prompt allows the report user to select a value when running the report.
+>
+> For example, I can create a Vendor prompt.
+>
+> The user can select Vendor A or Vendor B and the report will show data for that vendor.
+
+---
+
+# 13. What is the difference between a filter and a prompt?
+
+> A filter controls the data automatically.
+>
+> A prompt allows the user to choose the value when running the report.
+>
+> For example, I can use a filter to show only active loans.
+>
+> I can use a prompt to allow the user to select a specific date or vendor.
+
+---
+
+# 14. What types of prompts have you used?
+
+> I have worked with value prompts, date prompts, and search prompts.
+>
+> For example, I used prompts for date ranges, vendors, regions, and account types.
+>
+> This allowed users to run the same report with different selections.
+
+---
+
+# 15. What is a calculated field in Cognos?
+
+> A calculated field is a value created using an expression.
+>
+> For example, if I need recovery rate, I can create a calculation using recovered amount divided by eligible amount.
+>
+> Calculations are useful when the business needs metrics that are not directly available in the source data.
+
+---
+
+# 16. How do you create a KPI in Cognos?
+
+> First, I understand the business definition of the KPI.
+>
+> Then I identify the required fields and calculation.
+>
+> I create the calculation in Cognos.
+>
+> After that, I validate the KPI against SQL and source data.
+>
+> Finally, I test it with the business users.
+
+---
+
+# 17. What is a drill-down report?
+
+> A drill-down report allows the user to move from high-level information to more detailed information.
+>
+> For example, management can first see total recovery.
+>
+> Then they can drill down by vendor.
+>
+> Then they can drill down to individual accounts.
+
+---
+
+# 18. What is a drill-through report?
+
+> A drill-through allows the user to move from one report to another report.
+>
+> For example, a summary report may show recovery by vendor.
+>
+> The user can click a vendor and open another detailed report showing the individual accounts.
+
+---
+
+# 19. What is the difference between drill-down and drill-through?
+
+> Drill-down means going from summary to more detail within the reporting structure.
+>
+> Drill-through means opening another report with more detailed information.
+
+**Easy memory:**
+
+**Drill-down = same report**
+
+**Drill-through = another report**
+
+---
+
+# 20. How do you use SQL with Cognos?
+
+> I use SQL mainly for data analysis and validation.
+>
+> For example, if I create a delinquency report in Cognos, I can use SQL to calculate the number of accounts in each delinquency bucket.
+>
+> Then I compare the SQL results with Cognos.
+>
+> If the numbers don't match, I investigate the filters, joins, calculations, or source data.
+
+---
+
+# 21. What do you do when Cognos and SQL numbers don't match?
+
+> First, I confirm that both are using the same data and date range.
+>
+> Then I check the filters, joins, calculations, and business rules.
+>
+> I also check for duplicate or missing records.
+>
+> I isolate where the difference is coming from.
+>
+> After fixing the issue, I run the report again and validate the numbers.
+
+---
+
+# 22. Give me a real example of a Cognos data issue.
+
+> In one report, the Cognos results did not match the SQL results.
+>
+> I first confirmed the difference.
+>
+> Then I checked the joins and filters.
+>
+> I found that the report logic was excluding some records.
+>
+> I worked with the technical team to correct the logic.
+>
+> After the fix, I retested the report and confirmed that the results matched.
+
+---
+
+# 23. How do you improve Cognos report performance?
+
+> First, I check the query and identify where the report is taking time.
+>
+> I review joins, filters, calculations, and the amount of data being retrieved.
+>
+> I remove unnecessary fields and calculations where possible.
+>
+> I also make sure filters are applied properly.
+>
+> After making changes, I test the report runtime and make sure the results are still correct.
+
+---
+
+# 24. A Cognos report is taking 20 minutes to run. What would you do?
+
+> First, I would understand whether the problem is new or has always existed.
+>
+> Then I would check the query, joins, filters, calculations, and amount of data being retrieved.
+>
+> I would check whether unnecessary fields are being used.
+>
+> I would also check whether the report is pulling more historical data than needed.
+>
+> After making improvements, I would test the runtime and validate the results.
+
+---
+
+# 25. How do you handle a Cognos report that suddenly fails?
+
+> First, I check the error message.
+>
+> Then I check whether the data source or package has changed.
+>
+> I check the query, fields, filters, and calculations.
+>
+> I also check whether the database or connection is available.
+>
+> Once I identify the problem, I work with the technical team if needed.
+>
+> After fixing it, I test the report before sending it to users.
+
+---
+
+# 26. How do you schedule a Cognos report?
+
+> After the report is tested and approved, I can set up a schedule based on the business requirement.
+>
+> For example, a Collections report may need to run every morning.
+>
+> I configure the schedule, parameters, recipients, and output format.
+>
+> Then I test the scheduled report and make sure the correct users receive it.
+
+---
+
+# 27. What is bursting in Cognos?
+
+> Bursting is used when the same report needs to be sent to different users with different data.
+>
+> For example, if we have different Collections vendors, each vendor can receive only their own data.
+>
+> Instead of creating separate reports, we can use bursting to distribute the appropriate information to each recipient.
+
+---
+
+# 28. How do you handle report security?
+
+> I make sure users only see the data they are authorized to see.
+>
+> I work with the appropriate security groups and business rules.
+>
+> For example, one business group may only be allowed to see their own region or vendor data.
+>
+> I also follow company security and privacy requirements.
+
+---
+
+# 29. What is row-level security?
+
+> Row-level security means users can see only the rows of data they are allowed to access.
+>
+> For example, a manager for Texas may only see Texas accounts.
+>
+> Another manager may only see California accounts.
+
+---
+
+# 30. How do you validate a Cognos report before production?
+
+> I first compare the report with the requirements.
+>
+> Then I validate the data using SQL and source data.
+>
+> I check counts, totals, filters, calculations, joins, and dates.
+>
+> I perform test scenarios and UAT.
+>
+> After the business approves the report, it can move to production.
+
+---
+
+# 31. What is your Cognos testing process?
+
+> My testing process is:
+>
+> First, understand the requirement.
+>
+> Second, prepare test scenarios.
+>
+> Third, run the Cognos report.
+>
+> Fourth, compare the results with SQL or source data.
+>
+> Fifth, document any defects.
+>
+> Sixth, retest after the fix.
+>
+> Finally, get business approval.
+
+---
+
+# 32. How do you handle an ad hoc Cognos request?
+
+> First, I clarify exactly what the stakeholder needs.
+>
+> I confirm the date range, metrics, filters, and deadline.
+>
+> Then I identify the data and build the report or query.
+>
+> I validate the results before sending them.
+>
+> Finally, I provide the report along with any important findings.
+
+---
+
+# 33. What is the difference between ad hoc and recurring reports?
+
+> A recurring report runs on a regular schedule.
+>
+> For example, a Collections report that runs every Monday.
+>
+> An ad hoc report is created when someone needs specific information.
+>
+> For example, a manager asks for recovery performance for one vendor for the last three months.
+
+---
+
+# 34. How did you automate Cognos reports?
+
+> I first identified reports that were being created manually.
+>
+> Then I reviewed whether Cognos scheduling and distribution could automate the process.
+>
+> I configured the report schedule and recipients.
+>
+> I tested the automated output.
+>
+> This reduced manual work and improved reporting efficiency.
+
+---
+
+# 35. Tell me about your Cognos automation experience.
+
+> At Charles Schwab, I automated about 40% of manual reports using Cognos.
+>
+> This reduced report runtime by about 25%.
+>
+> The main benefit was reducing manual work and improving consistency.
+>
+> I also reviewed reports and removed reports that were no longer needed.
+
+---
+
+# 36. How do you decide whether to use Cognos or Power BI?
+
+> I look at the business requirement.
+>
+> If the business needs a standard enterprise report that runs on a schedule and is distributed to users, Cognos is a good option.
+>
+> If users need interactive dashboards and want to explore trends and KPIs, Power BI may be better.
+>
+> I also consider performance, security, maintenance, and the existing reporting environment.
+
+---
+
+# 37. How do you handle a report change request?
+
+> First, I understand what the stakeholder wants to change.
+>
+> Then I check the existing report and identify the impact.
+>
+> I check whether the change affects the query, calculations, filters, or layout.
+>
+> Then I make the change, test it, and send it to the stakeholder for UAT.
+
+---
+
+# 38. What if a stakeholder asks you to add a new field to an existing Cognos report?
+
+> First, I check where the field comes from.
+>
+> I confirm the business definition of the field.
+>
+> Then I check whether it is already available in the Cognos package.
+>
+> If it is available, I add it to the report and test it.
+>
+> If it is not available, I work with the data or technical team to understand how we can get it.
+>
+> Then I validate the results with the stakeholder.
+
+---
+
+# 39. What if the field you need is not available in Cognos?
+
+> First, I check whether the field exists in the underlying database or data mart.
+>
+> If it exists, I work with the Cognos/data team to understand why it is not available in the package.
+>
+> If it doesn't exist, I identify the correct source and discuss the requirement with the technical team.
+>
+> I don't create a business calculation without confirming the correct business definition and source.
+
+---
+
+# 40. How do you handle Cognos report changes after UAT?
+
+> I review the feedback and understand exactly what needs to change.
+>
+> I update the report.
+>
+> Then I retest the changed area as well as the important existing functionality.
+>
+> I give the updated report back to the business for confirmation.
+>
+> Once they approve it, it can move forward.
+
+---
+
+# 41. What is a master-detail relationship?
+
+> A master-detail relationship allows a report to show a higher-level record and related detailed records.
+>
+> For example, the master could be a customer or loan, and the detail could be individual payments or transactions.
+
+---
+
+# 42. How do you create a report with multiple levels of detail?
+
+> I first understand the business requirement.
+>
+> Then I identify the relationship between the data.
+>
+> For example:
+>
+> **Portfolio → Vendor → Account → Payment**
+>
+> I build the report structure based on these relationships.
+>
+> Then I test the totals at each level to make sure the aggregation is correct.
+
+---
+
+# 43. What is aggregation?
+
+> Aggregation means combining data to get a summary value.
+>
+> For example, adding all payment amounts to get total payments.
+>
+> Common examples are SUM, COUNT, AVG, MIN, and MAX.
+
+---
+
+# 44. What problems can happen with aggregation?
+
+> Duplicate records can cause incorrect totals.
+>
+> Incorrect joins can also duplicate data.
+>
+> Filters can remove records.
+>
+> Different levels of detail can also cause incorrect aggregation.
+>
+> That's why I always validate totals against SQL or source data.
+
+---
+
+# 45. How do you troubleshoot duplicate numbers in Cognos?
+
+> First, I check the report query.
+>
+> Then I check the joins between query subjects.
+>
+> I check whether one-to-many relationships are causing duplicate records.
+>
+> I also check the level of detail and aggregation.
+>
+> Then I compare the results with SQL to identify the problem.
+
+---
+
+# 46. What is your experience with Cognos scheduling?
+
+> I used Cognos scheduling for recurring reports.
+>
+> For example, a report could run every morning and automatically distribute to the required stakeholders.
+>
+> I checked the schedule, parameters, recipients, and output.
+>
+> I also monitored the report to make sure it ran successfully.
+
+---
+
+# 47. What is your experience with Cognos and compliance reporting?
+
+> I supported compliance and audit-related reporting.
+>
+> I made sure the report followed the approved business rules.
+>
+> I validated the data and calculations.
+>
+> I also maintained documentation and validation evidence.
+>
+> Because these reports were important for compliance, I paid close attention to accuracy and traceability.
+
+---
+
+# 48. How do you explain Cognos technical issues to business users?
+
+> I try not to use technical language.
+>
+> I explain what happened, what is affected, and what we are doing to fix it.
+>
+> For example, instead of saying, "The query has a join issue," I may say:
+>
+> "The report is missing some records because of an issue with how the data is being connected. We are correcting it and validating the numbers again."
+
+---
+
+# 49. What is the most important thing when creating a Cognos report?
+
+> For me, the most important thing is understanding the business requirement and making sure the data is accurate.
+>
+> A report can look very good, but if the numbers are wrong, it is not useful.
+>
+> So I focus on requirements, correct business logic, data validation, testing, and usability.
+
+---
+
+# 50. Describe your complete Cognos reporting process.
+
+This is **one of the most important answers to memorize**.
+
+> First, I gather and understand the business requirements.
+>
+> Then I identify the data source and required fields.
+>
+> I use SQL to understand and validate the data.
+>
+> Then I build the report in Cognos using queries, filters, prompts, calculations, and layouts.
+>
+> After development, I validate the report against SQL and source data.
+>
+> Then I perform UAT with the business.
+>
+> After approval, I publish or schedule the report.
+>
+> Finally, I monitor the report and look for opportunities to improve or automate it.
+
+### Remember:
+
+**Requirement → Data → SQL → Cognos → Validate → UAT → Schedule → Improve**
+
+---
+
+# ⭐ 5 Cognos Real-Time Stories You Should Memorize
+
+You **do not need to memorize all 50 answers**.
+
+For your interview, memorize these **5 stories** really well.
+
+### Story 1 — Delinquency
+
+> **30 / 60 / 90+ days → SQL → Cognos → Validation → UAT**
+
+### Story 2 — Collections
+
+> **Recovery → PTP → Productivity → Trends → Root Cause**
+
+### Story 3 — Data Issue
+
+> **Cognos ≠ SQL → Investigate → Join/Filter/Calculation → Fix → Retest**
+
+### Story 4 — Automation
+
+> **Manual report → Cognos scheduling → Less manual work → Faster reporting**
+
+### Story 5 — Performance
+
+> **Slow report → Check query/joins/filters → Optimize → Test runtime**
+
+If you can comfortably explain these five stories, you'll be able to answer a **large portion of Cognos scenario questions** without trying to memorize complicated English.

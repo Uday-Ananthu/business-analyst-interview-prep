@@ -1,0 +1,830 @@
+**For Business Analyst interview**, don't prepare SQL like a developer interview. Focus on **real business reporting, data validation, troubleshooting, joins, aggregations, and root-cause analysis**.
+
+Below are **experienced-level SQL interview questions with simple answers** that are easy to remember and connect directly to your Cognos/Collections experience.
+
+# SQL Interview Questions & Answers — Experienced BA
+
+## 1. Tell me about your SQL experience.
+
+> I have strong experience using SQL for data analysis, reporting, and data validation.
+>
+> I used SQL to retrieve data, join multiple tables, calculate KPIs, identify trends, and validate Cognos reports.
+>
+> For example, for a delinquency report, I used SQL to validate account counts, outstanding balances, and 30, 60, and 90-plus day delinquency buckets.
+>
+> I also used SQL for root cause analysis when report numbers did not match the source data.
+
+**Remember:**
+
+**Retrieve → Analyze → Validate → Troubleshoot**
+
+---
+
+# 2. How do you use SQL in your day-to-day work?
+
+> I mainly use SQL to understand and validate business data.
+>
+> If I receive a reporting request, I first identify the required tables and fields.
+>
+> Then I write SQL to retrieve the data.
+>
+> I use joins, filters, aggregations, and calculations depending on the requirement.
+>
+> After creating a Cognos report, I use SQL to validate the report results.
+
+---
+
+# 3. What is the difference between WHERE and HAVING?
+
+> WHERE filters individual rows before grouping.
+>
+> HAVING filters the results after GROUP BY.
+>
+> For example, if I want accounts with balance greater than 1,000, I can use WHERE.
+>
+> If I want vendors whose total balance is greater than 1 million, I can use HAVING.
+
+### Easy memory:
+
+**WHERE → before GROUP BY**
+
+**HAVING → after GROUP BY**
+
+---
+
+# 4. What is GROUP BY?
+
+> GROUP BY is used to combine rows into groups so we can calculate summary information.
+>
+> For example, if I want total outstanding balance by vendor, I can group the data by vendor.
+
+```sql
+SELECT vendor, SUM(balance) AS total_balance
+FROM loans
+GROUP BY vendor;
+```
+
+---
+
+# 5. What is an INNER JOIN?
+
+> INNER JOIN returns records that match in both tables.
+>
+> For example, if I have a customer table and a loan table, I can join them using Customer ID.
+>
+> I will get customers that have matching loan records.
+
+---
+
+# 6. What is a LEFT JOIN?
+
+> LEFT JOIN returns all records from the left table and matching records from the right table.
+>
+> If there is no matching record on the right side, SQL returns NULL.
+
+Example:
+
+> If I want all customers, including customers who don't have a loan, I would use a LEFT JOIN.
+
+---
+
+# 7. INNER JOIN vs LEFT JOIN?
+
+> INNER JOIN gives only matching records.
+>
+> LEFT JOIN gives all records from the left table and matching records from the right table.
+
+### Easy memory:
+
+**INNER = matching only**
+
+**LEFT = everything from left**
+
+---
+
+# 8. What is a primary key?
+
+> A primary key uniquely identifies each record in a table.
+>
+> For example, Loan ID can be a primary key if every loan has a unique Loan ID.
+
+---
+
+# 9. What is a foreign key?
+
+> A foreign key is a field that connects one table to another table.
+>
+> For example, Customer ID in a loan table can connect to Customer ID in a customer table.
+
+---
+
+# 10. What is a NULL value?
+
+> NULL means the value is missing or unknown.
+>
+> It is not the same as zero or an empty string.
+
+For example:
+
+```sql
+WHERE phone_number IS NULL
+```
+
+---
+
+# 11. How do you find duplicate records?
+
+> I usually use GROUP BY and COUNT.
+
+```sql
+SELECT loan_id, COUNT(*)
+FROM loans
+GROUP BY loan_id
+HAVING COUNT(*) > 1;
+```
+
+> This shows Loan IDs that appear more than once.
+
+---
+
+# 12. How do you find duplicate customers?
+
+> I can group by customer information and check the count.
+
+```sql
+SELECT customer_id, COUNT(*)
+FROM customers
+GROUP BY customer_id
+HAVING COUNT(*) > 1;
+```
+
+> If the count is greater than one, that customer appears multiple times.
+
+---
+
+# 13. How do you find NULL values?
+
+> I use IS NULL.
+
+```sql
+SELECT *
+FROM customers
+WHERE email IS NULL;
+```
+
+> This helps me identify missing data.
+
+---
+
+# 14. How do you remove duplicates from query results?
+
+> I can use DISTINCT when I only need unique values.
+
+```sql
+SELECT DISTINCT vendor
+FROM loans;
+```
+
+> But I first understand why duplicates exist. I don't use DISTINCT just to hide a data problem.
+
+⭐ **This last sentence sounds strong in an interview.**
+
+---
+
+# 15. What is the difference between DELETE, TRUNCATE, and DROP?
+
+> DELETE removes selected rows and can use a WHERE condition.
+>
+> TRUNCATE removes all rows from a table.
+>
+> DROP removes the entire table structure and data.
+
+### Easy memory:
+
+**DELETE → rows**
+
+**TRUNCATE → all data**
+
+**DROP → table itself**
+
+---
+
+# 16. What is a subquery?
+
+> A subquery is a query inside another query.
+>
+> For example, I can use a subquery to find accounts whose balance is higher than the average balance.
+
+```sql
+SELECT *
+FROM loans
+WHERE balance > (
+    SELECT AVG(balance)
+    FROM loans
+);
+```
+
+---
+
+# 17. What is a CTE?
+
+> CTE stands for Common Table Expression.
+>
+> It allows me to create a temporary result set that I can use in the main query.
+>
+> I use CTEs when a query is complex and I want to make it easier to read and maintain.
+
+Example:
+
+```sql
+WITH recovery_data AS (
+    SELECT vendor, SUM(recovery_amount) AS total_recovery
+    FROM collections
+    GROUP BY vendor
+)
+SELECT *
+FROM recovery_data;
+```
+
+---
+
+# 18. What is a CASE statement?
+
+> CASE is used to apply business logic and create categories.
+
+For example, for delinquency:
+
+```sql
+CASE
+    WHEN days_past_due BETWEEN 1 AND 30 THEN '30 Days'
+    WHEN days_past_due BETWEEN 31 AND 60 THEN '60 Days'
+    WHEN days_past_due > 60 THEN '90+ Days'
+    ELSE 'Current'
+END
+```
+
+> I used this type of logic when analyzing delinquency and aging data.
+
+---
+
+# 19. How would you create 30, 60, and 90+ day delinquency buckets?
+
+> I would use a CASE statement.
+
+```sql
+SELECT
+    loan_id,
+    days_past_due,
+    CASE
+        WHEN days_past_due BETWEEN 1 AND 30 THEN '30 Days'
+        WHEN days_past_due BETWEEN 31 AND 60 THEN '60 Days'
+        WHEN days_past_due >= 61 THEN '90+ Days'
+        ELSE 'Current'
+    END AS delinquency_bucket
+FROM loans;
+```
+
+> Then I can group the results by the delinquency bucket.
+
+---
+
+# 20. How would you calculate total outstanding balance by delinquency bucket?
+
+> I would use CASE with SUM and GROUP BY.
+
+```sql
+SELECT
+    CASE
+        WHEN days_past_due BETWEEN 1 AND 30 THEN '30 Days'
+        WHEN days_past_due BETWEEN 31 AND 60 THEN '60 Days'
+        WHEN days_past_due >= 61 THEN '90+ Days'
+        ELSE 'Current'
+    END AS delinquency_bucket,
+    SUM(outstanding_balance) AS total_balance
+FROM loans
+GROUP BY
+    CASE
+        WHEN days_past_due BETWEEN 1 AND 30 THEN '30 Days'
+        WHEN days_past_due BETWEEN 31 AND 60 THEN '60 Days'
+        WHEN days_past_due >= 61 THEN '90+ Days'
+        ELSE 'Current'
+    END;
+```
+
+---
+
+# 21. How would you calculate recovery rate?
+
+> First, I confirm the business definition with the stakeholder.
+>
+> If the agreed definition is recovered amount divided by eligible amount, I would calculate it using those fields.
+
+```sql
+SELECT
+    SUM(recovered_amount) * 100.0 /
+    NULLIF(SUM(eligible_amount), 0) AS recovery_rate
+FROM collections;
+```
+
+> I always confirm the business definition before creating a KPI.
+
+⭐ **Important for your BA interview.**
+
+---
+
+# 22. How would you find the top 5 vendors by recovery?
+
+> I would group recovery by vendor, sort it from highest to lowest, and take the top five.
+
+```sql
+SELECT vendor,
+       SUM(recovery_amount) AS total_recovery
+FROM collections
+GROUP BY vendor
+ORDER BY total_recovery DESC
+FETCH FIRST 5 ROWS ONLY;
+```
+
+> The exact syntax can change depending on the database.
+
+---
+
+# 23. How do you find the highest balance?
+
+```sql
+SELECT MAX(balance)
+FROM loans;
+```
+
+> MAX gives me the highest value.
+
+---
+
+# 24. How do you find the average balance?
+
+```sql
+SELECT AVG(balance)
+FROM loans;
+```
+
+> AVG gives me the average value.
+
+---
+
+# 25. How do you count accounts?
+
+```sql
+SELECT COUNT(*)
+FROM loans;
+```
+
+> If I need unique accounts, I can use:
+
+```sql
+SELECT COUNT(DISTINCT loan_id)
+FROM loans;
+```
+
+---
+
+# 26. COUNT(*) vs COUNT(column)?
+
+> COUNT(*) counts rows.
+>
+> COUNT(column) counts non-NULL values in that column.
+
+---
+
+# 27. How do you find accounts with no payment?
+
+> I would use a LEFT JOIN and look for NULL payment records.
+
+```sql
+SELECT l.loan_id
+FROM loans l
+LEFT JOIN payments p
+    ON l.loan_id = p.loan_id
+WHERE p.loan_id IS NULL;
+```
+
+> This can be useful for identifying accounts without payment activity.
+
+---
+
+# 28. How do you find customers who have multiple loans?
+
+```sql
+SELECT customer_id,
+       COUNT(*) AS loan_count
+FROM loans
+GROUP BY customer_id
+HAVING COUNT(*) > 1;
+```
+
+---
+
+# 29. How do you compare this month's performance with last month's?
+
+> First, I aggregate the data by month.
+>
+> Then I compare the current month with the previous month.
+>
+> I look at the difference and percentage change.
+
+For example:
+
+```text
+Current month = $1.2M recovery
+Previous month = $1.0M recovery
+
+Increase = $200K
+Percentage increase = 20%
+```
+
+Then I investigate **why** the change happened.
+
+---
+
+# 30. How do you identify trends using SQL?
+
+> I usually group data by time period, such as day, week, or month.
+>
+> Then I compare the results across periods.
+>
+> For example, I can compare monthly recovery, delinquency, or collections productivity.
+>
+> If I see a large increase or decrease, I investigate the reason.
+
+---
+
+# 31. What is a window function?
+
+> A window function performs calculations across related rows without grouping the rows into one result.
+>
+> I can use it for ranking, running totals, or comparing one row with another.
+
+Example:
+
+```sql
+SELECT
+    vendor,
+    recovery_amount,
+    RANK() OVER (
+        ORDER BY recovery_amount DESC
+    ) AS recovery_rank
+FROM collections;
+```
+
+---
+
+# 32. What is ROW_NUMBER?
+
+> ROW_NUMBER gives a unique sequence number to each row within a result.
+
+Example:
+
+```sql
+SELECT
+    loan_id,
+    payment_date,
+    ROW_NUMBER() OVER (
+        PARTITION BY loan_id
+        ORDER BY payment_date DESC
+    ) AS rn
+FROM payments;
+```
+
+> This can help me identify the most recent payment for each loan.
+
+---
+
+# 33. How would you find the latest payment for each loan?
+
+> I would use ROW_NUMBER.
+
+```sql
+WITH payments_ranked AS (
+    SELECT
+        loan_id,
+        payment_date,
+        payment_amount,
+        ROW_NUMBER() OVER (
+            PARTITION BY loan_id
+            ORDER BY payment_date DESC
+        ) AS rn
+    FROM payments
+)
+SELECT *
+FROM payments_ranked
+WHERE rn = 1;
+```
+
+---
+
+# 34. What is the difference between RANK and ROW_NUMBER?
+
+> ROW_NUMBER gives a unique number to every row.
+>
+> RANK gives the same rank to rows with the same value.
+
+Easy example:
+
+```text
+Scores: 100, 100, 90
+
+ROW_NUMBER: 1, 2, 3
+
+RANK:       1, 1, 3
+```
+
+---
+
+# 35. What is UNION?
+
+> UNION combines the results of two queries and removes duplicate rows.
+
+```sql
+SELECT customer_id FROM current_customers
+UNION
+SELECT customer_id FROM old_customers;
+```
+
+---
+
+# 36. UNION vs UNION ALL?
+
+> UNION removes duplicates.
+>
+> UNION ALL keeps duplicates and is usually faster because it doesn't perform duplicate removal.
+
+---
+
+# 37. How do you handle date filtering?
+
+> I use the appropriate date condition based on the database.
+
+For example:
+
+```sql
+WHERE payment_date >= '2026-01-01'
+  AND payment_date < '2026-02-01'
+```
+
+> I prefer this type of range when working with timestamps because it avoids accidentally excluding records later in the day.
+
+---
+
+# 38. How do you check data quality using SQL?
+
+> I check for:
+>
+> * NULL values
+> * duplicates
+> * incorrect values
+> * missing records
+> * incorrect dates
+> * invalid relationships
+> * unexpected totals
+>
+> I compare the results with business rules and source systems.
+
+---
+
+# 39. Give me a real example of SQL data validation.
+
+> For a Collections report, I first ran SQL to get the total number of delinquent accounts and total outstanding balance.
+>
+> Then I ran the Cognos report using the same filters and date range.
+>
+> I compared the totals.
+>
+> If there was a difference, I checked joins, filters, duplicate records, and calculations.
+>
+> After resolving the issue, I reran the validation.
+
+---
+
+# 40. What would you do if SQL results don't match the source system?
+
+> I would not immediately assume SQL is wrong.
+>
+> First, I would check whether I am using the correct source table.
+>
+> Then I would check the date range, filters, joins, duplicate records, and business rules.
+>
+> I would identify exactly where the difference starts.
+>
+> Then I would fix the query or raise the data issue with the appropriate team.
+
+---
+
+# 41. What would you do if your SQL query returns duplicate records?
+
+> First, I would understand why the duplicates are happening.
+>
+> I would check the joins and relationships between the tables.
+>
+> Usually, a one-to-many relationship can create multiple rows.
+>
+> I would then decide whether I need aggregation, a different join, or a specific business rule.
+>
+> I would not simply use DISTINCT without understanding the root cause.
+
+⭐ This is a **very good experienced-level answer**.
+
+---
+
+# 42. What would you do if a SQL query is running slowly?
+
+> First, I would understand which part of the query is causing the problem.
+>
+> I would check joins, filters, indexes, unnecessary columns, subqueries, and the amount of data being processed.
+>
+> I would try to filter the data earlier and avoid unnecessary processing.
+>
+> Then I would test the query again and compare the performance.
+
+---
+
+# 43. How do you optimize a SQL query?
+
+> I first understand the execution problem.
+>
+> Then I look at the joins and filters.
+>
+> I avoid selecting unnecessary columns.
+>
+> I filter data as early as possible.
+>
+> I check whether appropriate indexes are available.
+>
+> I also look at subqueries and complex calculations.
+>
+> After making changes, I compare the execution time and validate the results.
+
+---
+
+# 44. What is an index?
+
+> An index helps the database find data faster.
+>
+> For example, if we frequently search or join using Loan ID, an index on that column may improve performance.
+>
+> But indexes also have a cost, especially for inserts and updates, so they should be used appropriately.
+
+---
+
+# 45. What is normalization?
+
+> Normalization is a database design approach used to reduce duplicate data and improve data consistency.
+>
+> It usually involves separating data into related tables instead of storing everything in one large table.
+
+---
+
+# 46. What is a transaction?
+
+> A transaction is a group of database operations treated as one unit.
+>
+> It should either complete successfully or be rolled back if there is an error.
+
+---
+
+# 47. What is a view?
+
+> A view is a saved SQL query that behaves like a virtual table.
+>
+> It can simplify complex queries and provide a business-friendly way to access data.
+
+---
+
+# 48. What is the difference between a table and a view?
+
+> A table physically stores data.
+>
+> A view usually stores the SQL logic and retrieves the data from underlying tables when queried.
+
+---
+
+# 49. How do you handle a business request that requires multiple tables?
+
+> First, I understand the business requirement.
+>
+> Then I identify the required fields and their source tables.
+>
+> I identify how the tables are related.
+>
+> Then I create the joins.
+>
+> After that, I validate the results to make sure the joins are not creating duplicates or missing records.
+
+---
+
+# 50. Give me an end-to-end SQL example from your experience.
+
+This is **one of the most important answers for you**.
+
+> One example is a Collections recovery report.
+>
+> The business wanted to understand recovery performance by vendor.
+>
+> First, I gathered the requirements and confirmed how recovery should be calculated.
+>
+> Then I identified the required tables for accounts, payments, vendors, and recovery.
+>
+> I joined the tables using the appropriate keys.
+>
+> Then I used filters and GROUP BY to calculate recovery by vendor.
+>
+> I validated the totals against the source data.
+>
+> After that, I used the SQL results to validate the Cognos report.
+>
+> Finally, I shared the results with the business team and supported UAT.
+
+---
+
+# ⭐ SQL Scenarios You Should Practice
+
+These are **very likely** for your type of BA role.
+
+### Scenario 1
+
+**"The Cognos report shows $10M, but SQL shows $8M. What do you do?"**
+
+Remember:
+
+> **Same source → Same date → Same filters → Joins → Duplicates → Calculations → Business rules**
+
+---
+
+### Scenario 2
+
+**"Collections recovery dropped 15%. How would you investigate?"**
+
+Answer:
+
+> I would first validate the data.
+>
+> Then I would compare the current period with the previous period.
+>
+> I would break the data down by vendor, delinquency bucket, region, and other relevant categories.
+>
+> I would identify where the largest decrease occurred.
+>
+> Then I would investigate the reason and provide the business with the findings.
+
+---
+
+### Scenario 3
+
+**"Your query returns duplicate accounts."**
+
+Remember:
+
+> **Check joins → Check one-to-many relationships → Check aggregation → Understand root cause**
+
+---
+
+### Scenario 4
+
+**"Management wants delinquency by 30, 60, and 90+ days."**
+
+Remember:
+
+> **CASE → GROUP BY → COUNT/SUM → Validate**
+
+---
+
+### Scenario 5
+
+**"You need the latest payment for every loan."**
+
+Remember:
+
+> **ROW_NUMBER → PARTITION BY Loan → ORDER BY Payment Date DESC → rn = 1**
+
+---
+
+# 🧠 Your SQL Interview Memory Map
+
+Don't try to memorize 50 answers.
+
+Remember these **8 buckets**:
+
+| Topic          | Remember                  |
+| -------------- | ------------------------- |
+| Joins          | INNER / LEFT              |
+| Filtering      | WHERE / HAVING            |
+| Reporting      | GROUP BY / SUM / COUNT    |
+| Business Logic | CASE                      |
+| Duplicates     | GROUP BY / COUNT          |
+| Latest record  | ROW_NUMBER                |
+| Validation     | SQL ↔ Cognos ↔ Source     |
+| Performance    | Joins / Filters / Indexes |
+
+And for **your specific interview**, keep coming back to this story:
+
+> **Business asks for report → I understand requirement → SQL to get/validate data → Cognos to build report → Compare numbers → UAT → Schedule → Monitor → Improve**
+
+That one flow connects your **Business Analyst + SQL + Cognos + Collections** experience together very naturally.
